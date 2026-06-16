@@ -13,6 +13,14 @@ def main():
         exit(-1)
     directory = sys.argv[1]
 
+    if not os.path.exists(directory):
+        print(f"Directory {directory} does not exist!")
+        exit(-1)
+
+    if not os.path.isdir(directory):
+        print(f"Path {directory} does exist, but is not a directory. Please give a directory.")
+        exit(-1)
+
     print(f"Aligning jpegs and raw files in directory {directory}")
     fnames = os.listdir(directory)
 
