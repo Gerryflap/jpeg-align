@@ -7,3 +7,8 @@ requires-python = ">=3.13"
 dependencies = [
     "multidict>=6.7.1",
 ]
+scripts = {align-raws-to-jpegs = "main:main"}
+
+
+[tool.uv]
+package = true

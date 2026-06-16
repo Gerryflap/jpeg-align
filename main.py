@@ -3,7 +3,7 @@ import sys
 
 from multidict import MultiDict
 
-raw_filenames = {".ORF", ".ORI", ".CR2", ".DNG"}
+raw_filenames = {".ORF", ".ORI", ".CR2", ".DNG", ".CR3"}
 img_filenames = {".JPG", ".JPEG", ".jpg", ".jpeg"}
 
 def main():
@@ -28,11 +28,12 @@ def main():
 
     okay_names = 0
     to_delete = []
-    for name, filename in raw_files.items():
-        if not name in img_files:
-            to_delete.append(filename)
-        else:
-            okay_names += 1
+    for name in raw_files.keys():
+        for filename in raw_files.getall(name):
+            if not name in img_files:
+                to_delete.append(filename)
+            else:
+                okay_names += 1
 
     print("Found %d names that have one or more raw and one or more jpeg files" % okay_names)
     print("Found %d raw files without a jpeg:" % len(to_delete))
